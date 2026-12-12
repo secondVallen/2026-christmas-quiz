@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0px, 0px, 0) rotate(-8deg);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0) rotate(9deg);
+    }
+  }
+}
