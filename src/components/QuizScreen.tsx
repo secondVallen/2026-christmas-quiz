@@ -37,12 +37,16 @@ export default function QuizScreen({
 
   if (currentQuestionIndex === currentLevel.questions.length) {
     return (
-      <section className="space-y-10">
-        <h1 className="text-2xl">Quiz Complete!</h1>
-        <p>
+      <section className="flex flex-col items-center text-center space-y-10">
+        <h1 className="text-4xl">Quiz Complete!</h1>
+        <p className="text-2xl">
           Final Score: {score} / {currentLevel.questions.length}
         </p>
-        <button type="button" onClick={() => handleReturn("home")}>
+        <button
+          type="button"
+          onClick={() => handleReturn("home")}
+          className="text-3xl cursor-pointer"
+        >
           Return
         </button>
       </section>
@@ -50,14 +54,14 @@ export default function QuizScreen({
   }
 
   return (
-    <section className="space-y-10">
-      <h1 className="text-2xl">{currentQuestion.question}</h1>
-      <div className="grid grid-cols-2 gap-5">
+    <section className="flex flex-col items-center text-center space-y-10">
+      <h1 className="text-4xl">{currentQuestion.question}</h1>
+      <div className="grid grid-cols-2 gap-5 text-2xl">
         {currentQuestion.options.map((option, index) => (
           <button
             key={index}
             onClick={() => evaluateAnswer(index)}
-            className="border border-black rounded-2xl px-6 py-4"
+            className="w-[15rem] border border-black rounded-2xl px-6 py-4 cursor-pointer hover:border-red-800"
           >
             {option}
           </button>
@@ -65,13 +69,15 @@ export default function QuizScreen({
       </div>
       <p>{score}</p>
 
-      {isAnswered && (
-        <button type="button" onClick={handleNext}>
-          {currentQuestionIndex === currentLevel.questions.length
-            ? "See score"
-            : "Next"}
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={handleNext}
+        className={`${!isAnswered && "invisible"} flex flex-0 text-3xl`}
+      >
+        {currentQuestionIndex === currentLevel.questions.length
+          ? "See score"
+          : "Next"}
+      </button>
     </section>
   );
 }

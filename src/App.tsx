@@ -14,7 +14,7 @@ function App() {
   };
 
   return (
-    <main className="flex flex-col w-full h-screen justify-center items-center bg-background text-foreground">
+    <main className="flex flex-col w-full h-screen justify-center items-center bg-background text-foreground font-vt323">
       {currentGameState === "home" && (
         <HomeScreen handleStart={changeGameState} />
       )}
