@@ -4,6 +4,7 @@ import HomeScreen from "./components/HomeScreen";
 
 import type { GameState } from "./types/quiz";
 import LevelSelect from "./components/LevelSelect";
+import QuizScreen from "./components/QuizScreen";
 
 function App() {
   const [currentGameState, setCurrentGameState] = useState<GameState>("home");
@@ -20,6 +21,13 @@ function App() {
 
       {currentGameState === "levelSelect" && (
         <LevelSelect handleLevelSelect={changeGameState} />
+      )}
+
+      {currentGameState === "btsQuiz" && (
+        <QuizScreen
+          category={currentGameState}
+          handleReturn={changeGameState}
+        />
       )}
     </main>
   );

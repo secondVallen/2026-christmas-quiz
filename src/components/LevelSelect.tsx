@@ -1,6 +1,8 @@
 import { levels } from "../data";
 import type { GameState } from "../types/quiz";
 
+import { CaretLeftIcon } from "@phosphor-icons/react";
+
 type LevelSelectProps = {
   handleLevelSelect: (nextState: GameState) => void;
 };
@@ -8,9 +10,18 @@ type LevelSelectProps = {
 export default function LevelSelect({ handleLevelSelect }: LevelSelectProps) {
   return (
     <section className="flex flex-col justify-center items-center w-full h-screen">
+      <button
+        type="button"
+        className="absolute top-4 left-3"
+        onClick={() => handleLevelSelect("home")}
+      >
+        <CaretLeftIcon size={32} />
+      </button>
+
       <div className="grid grid-cols-2 gap-12">
         {levels.map((level) => (
           <button
+            key={level.id}
             type="button"
             className="border border-black rounded-2xl w-60 h-16"
             onClick={() => handleLevelSelect(level.gameState)}
