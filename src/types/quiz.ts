@@ -1,4 +1,10 @@
-export type GameState = "home" | "levelSelect" | "btsQuiz" | "";
+export type GameState =
+  | "home"
+  | "levelSelect"
+  | "btsQuiz"
+  | "movieQuiz"
+  | "englishQuiz"
+  | "";
 
 export type Level = {
   id: number;

@@ -14,7 +14,7 @@ function App() {
   };
 
   return (
-    <main className="flex flex-col w-full h-screen justify-center items-center bg-background text-foreground font-vt323">
+    <main className="flex flex-col w-full h-screen justify-center items-center bg-background text-foreground font-vt323 px-2">
       {currentGameState === "home" && (
         <HomeScreen handleStart={changeGameState} />
       )}
@@ -24,6 +24,20 @@ function App() {
       )}
 
       {currentGameState === "btsQuiz" && (
+        <QuizScreen
+          category={currentGameState}
+          handleReturn={changeGameState}
+        />
+      )}
+
+      {currentGameState === "movieQuiz" && (
+        <QuizScreen
+          category={currentGameState}
+          handleReturn={changeGameState}
+        />
+      )}
+
+      {currentGameState === "englishQuiz" && (
         <QuizScreen
           category={currentGameState}
           handleReturn={changeGameState}

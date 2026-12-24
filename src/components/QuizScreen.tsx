@@ -61,7 +61,8 @@ export default function QuizScreen({
           <button
             key={index}
             onClick={() => evaluateAnswer(index)}
-            className="w-[15rem] border border-black rounded-2xl px-6 py-4 cursor-pointer hover:border-red-800"
+            className={`min-w-[15rem] border border-black rounded-2xl px-6 py-4 cursor-pointer ${!isAnswered && "hover:border-red-800"}`}
+            disabled={isAnswered}
           >
             {option}
           </button>
