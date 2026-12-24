@@ -1,3 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0px, 0px, 0) rotate(-8deg);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0) rotate(9deg);
+    }
+  }
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -14,6 +33,9 @@
   --sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+
+  --background: oklch(0.9397 0.0096 93.57);
+  --foreground: black;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;

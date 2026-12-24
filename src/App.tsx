@@ -1,17 +1,26 @@
-import "./App.css";
+import { useState } from "react";
+
+import HomeScreen from "./components/HomeScreen";
+
+import type { GameState } from "./types/quiz";
+import LevelSelect from "./components/LevelSelect";
 
 function App() {
+  const [currentGameState, setCurrentGameState] = useState<GameState>("home");
+
+  const changeGameState = (nextState: GameState) => {
+    setCurrentGameState(nextState);
+  };
+
   return (
-    <main className="flex flex-col w-full min-h-screen justify-center items-center">
-      <div className="flex flex-col justify-center items-center gap-36">
-        <h1 className="text-6xl font-bold font-heading">A Christmas Quiz!</h1>
-        <button
-          type="button"
-          className="border border-black rounded-2xl px-6 py-4 motion-safe:animate-float"
-        >
-          Start
-        </button>
-      </div>
+    <main className="flex flex-col w-full h-screen justify-center items-center bg-background text-foreground">
+      {currentGameState === "home" && (
+        <HomeScreen handleStart={changeGameState} />
+      )}
+
+      {currentGameState === "levelSelect" && (
+        <LevelSelect handleLevelSelect={changeGameState} />
+      )}
     </main>
   );
 }

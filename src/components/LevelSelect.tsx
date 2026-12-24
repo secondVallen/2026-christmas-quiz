@@ -1,0 +1,24 @@
+import { levels } from "../data";
+import type { GameState } from "../types/quiz";
+
+type LevelSelectProps = {
+  handleLevelSelect: (nextState: GameState) => void;
+};
+
+export default function LevelSelect({ handleLevelSelect }: LevelSelectProps) {
+  return (
+    <section className="flex flex-col justify-center items-center w-full h-screen">
+      <div className="grid grid-cols-2 gap-12">
+        {levels.map((level) => (
+          <button
+            type="button"
+            className="border border-black rounded-2xl w-60 h-16"
+            onClick={() => handleLevelSelect(level.gameState)}
+          >
+            {level.category}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
