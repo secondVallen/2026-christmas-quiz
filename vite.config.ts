@@ -9,4 +9,5 @@ export default defineConfig({
     apply: "serve",
   },
   plugins: [react(), tailwindcss()],
+  base: "/2026-christmas-quiz/",
 });
