@@ -9,7 +9,7 @@ type LevelSelectProps = {
 
 export default function LevelSelect({ handleLevelSelect }: LevelSelectProps) {
   return (
-    <section className="flex flex-col justify-center items-center w-full h-screen text-2xl">
+    <section className="flex flex-col justify-center items-center w-[80%] sm:w-full h-screen text-2xl">
       <button
         type="button"
         className="absolute top-4 left-3 cursor-pointer hover:border-red-800"
@@ -18,12 +18,12 @@ export default function LevelSelect({ handleLevelSelect }: LevelSelectProps) {
         <CaretLeftIcon size={32} />
       </button>
 
-      <div className="grid grid-cols-2 gap-12">
+      <div className="grid grid-cols-2 gap-6 sm:gap-12">
         {levels.map((level) => (
           <button
             key={level.id}
             type="button"
-            className="border border-black rounded-2xl w-60 h-16 cursor-pointer hover:border-red-800"
+            className="border border-black rounded-2xl w-40 sm:w-60 h-16 cursor-pointer hover:border-red-800"
             onClick={() => handleLevelSelect(level.gameState)}
           >
             {level.category}

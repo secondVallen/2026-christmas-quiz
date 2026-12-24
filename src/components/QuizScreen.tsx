@@ -54,21 +54,20 @@ export default function QuizScreen({
   }
 
   return (
-    <section className="flex flex-col items-center text-center space-y-10">
+    <section className="flex flex-col items-center text-center space-y-10 w-[80%] sm:w-full">
       <h1 className="text-4xl">{currentQuestion.question}</h1>
-      <div className="grid grid-cols-2 gap-5 text-2xl">
+      <div className="grid grid-cols-2 auto-rows-fr gap-5 text-2xl">
         {currentQuestion.options.map((option, index) => (
           <button
             key={index}
             onClick={() => evaluateAnswer(index)}
-            className={`min-w-[15rem] border border-black rounded-2xl px-6 py-4 cursor-pointer ${!isAnswered && "hover:border-red-800"}`}
+            className={`min-w-40 sm:min-w-[15rem] border border-black rounded-2xl px-6 py-4 cursor-pointer ${!isAnswered && "hover:border-red-800"}`}
             disabled={isAnswered}
           >
             {option}
           </button>
         ))}
       </div>
-      <p>{score}</p>
 
       <button
         type="button"
