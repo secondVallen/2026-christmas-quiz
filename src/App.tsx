@@ -43,6 +43,13 @@ function App() {
           handleReturn={changeGameState}
         />
       )}
+
+      {currentGameState === "randomQuiz" && (
+        <QuizScreen
+          category={currentGameState}
+          handleReturn={changeGameState}
+        />
+      )}
     </main>
   );
 }

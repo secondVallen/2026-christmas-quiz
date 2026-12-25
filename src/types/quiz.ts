@@ -4,6 +4,7 @@ export type GameState =
   | "btsQuiz"
   | "movieQuiz"
   | "englishQuiz"
+  | "randomQuiz"
   | "";
 
 export type Level = {

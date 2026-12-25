@@ -258,5 +258,90 @@ export const levels: Level[] = [
       },
     ],
   },
-  { id: 4, category: "Category 4", gameState: "", questions: [] },
+  {
+    id: 4,
+    category: "Random",
+    gameState: "randomQuiz",
+    questions: [
+      {
+        id: 1,
+        question:
+          "Which of these brands generated the smallest number of revenue in 2024?",
+        options: ["HYBE", "Bottega", "Pop Mart", "UNIQLO"],
+        answer: 0,
+      },
+      {
+        id: 2,
+        question: "Who was the most streamed artist on Spotify in 2023?",
+        options: ["The Weeknd", "Bad Bunny", "Taylor Swift", "Drake"],
+        answer: 2,
+      },
+      {
+        id: 3,
+        question:
+          "How many basic characters are in Japanese hiragana (excluding obsolete ones and sound variations/combinations)?",
+        options: ["40", "42", "44", "46"],
+        answer: 3,
+      },
+      {
+        id: 4,
+        question: "Which company acquired Wordle?",
+        options: [
+          "Washington Post",
+          "New York Times",
+          "Wall Street Journal",
+          "USA Today",
+        ],
+        answer: 1,
+      },
+      {
+        id: 5,
+        question: "What color do you get from mixing pink and green?",
+        options: ["Light gray", "Yellow", "Maroon", "Brown"],
+        answer: 3,
+      },
+      {
+        id: 6,
+        question: "How old is Rebecca Yarros?",
+        options: ["43", "44", "45", "46"],
+        answer: 2,
+      },
+      {
+        id: 7,
+        question:
+          "Which shade of blue is the closest to the one shown in the South Korean flag?",
+        options: ["Cobalt blue", "Teal blue", "Sky blue", "Space cadet"],
+        answer: 0,
+      },
+      {
+        id: 8,
+        question: "Which among these is a popular Christmas food in Japan?",
+        options: ["KFC", "Pudding", "Takoyaki", "Yakisoba"],
+        answer: 0,
+      },
+      {
+        id: 9,
+        question:
+          "Which of these is untrue about Rudolph the Red-Nosed Reindeer?",
+        options: [
+          "Got called names",
+          "Had a very shiny nose",
+          "Went down in history",
+          "Looked at the stars",
+        ],
+        answer: 3,
+      },
+      {
+        id: 10,
+        question: "What is considered as a Christmas tradition in Norway?",
+        options: [
+          "Dressing up as goats",
+          "Hiding broomsticks",
+          "Rollerskating into church",
+          "Throwing shoes",
+        ],
+        answer: 1,
+      },
+    ],
+  },
 ];
