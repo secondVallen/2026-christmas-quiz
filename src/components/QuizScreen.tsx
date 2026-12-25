@@ -61,7 +61,7 @@ export default function QuizScreen({
           <button
             key={index}
             onClick={() => evaluateAnswer(index)}
-            className={`min-w-40 sm:min-w-[15rem] border border-slate-200 rounded-2xl px-6 py-4 cursor-pointer ${
+            className={`min-w-20 sm:min-w-[15rem] border border-slate-200 rounded-2xl px-3 py-2 sm:px-6 sm:py-4 cursor-pointer ${
               !isAnswered
                 ? "bg-slate-900/65 backdrop-blur-[2px] hover:drop-shadow-sm hover:drop-shadow-slate-600"
                 : index === currentQuestion.answer

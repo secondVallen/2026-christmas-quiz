@@ -23,7 +23,7 @@ export default function LevelSelect({ handleLevelSelect }: LevelSelectProps) {
           <button
             key={level.id}
             type="button"
-            className="border border-slate-200 rounded-2xl w-40 sm:w-60 h-16 cursor-pointer bg-slate-900/65 backdrop-blur-[2px] hover:drop-shadow-sm hover:drop-shadow-slate-600"
+            className="border border-slate-200 rounded-2xl w-36 sm:w-60 h-16 cursor-pointer bg-slate-900/65 backdrop-blur-[2px] hover:drop-shadow-sm hover:drop-shadow-slate-600"
             onClick={() => handleLevelSelect(level.gameState)}
           >
             {level.category}
