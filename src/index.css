@@ -3,9 +3,6 @@
 @utility bg-falling-snow {
   background-color: #111827;
 
-  --flake-tile: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 128 128'%3E%3Cimage href='/snowflake.svg' x='10' y='10' width='16' height='16'/%3E%3C/svg%3E");
-
-  background-image: var(--flake-tile), var(--flake-tile), var(--flake-tile);
   background-image:
     url("/snowflake.svg"), url("/snowflake.svg"), url("/snowflake.svg");
 
@@ -39,7 +36,6 @@
 
   @keyframes pixel-snowfall {
     0% {
-      /* Multiples of the 3 tile sizes (131, 197, 263) so the loop never jumps */
       background-position:
         0px 0px,
         40px 0px,
