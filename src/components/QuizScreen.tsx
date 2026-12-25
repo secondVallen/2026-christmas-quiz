@@ -45,7 +45,7 @@ export default function QuizScreen({
         <button
           type="button"
           onClick={() => handleReturn("home")}
-          className="text-3xl cursor-pointer"
+          className="text-3xl cursor-pointer hover:drop-shadow-xl hover:drop-shadow-slate-400"
         >
           Return
         </button>
@@ -61,7 +61,13 @@ export default function QuizScreen({
           <button
             key={index}
             onClick={() => evaluateAnswer(index)}
-            className={`min-w-40 sm:min-w-[15rem] border border-black rounded-2xl px-6 py-4 cursor-pointer ${!isAnswered && "hover:border-red-800"}`}
+            className={`min-w-40 sm:min-w-[15rem] border border-slate-200 rounded-2xl px-6 py-4 cursor-pointer ${
+              !isAnswered
+                ? "bg-slate-900/65 backdrop-blur-[2px] hover:drop-shadow-sm hover:drop-shadow-slate-600"
+                : index === currentQuestion.answer
+                  ? "bg-green-800/70"
+                  : "bg-red-800/70"
+            }`}
             disabled={isAnswered}
           >
             {option}
@@ -72,7 +78,7 @@ export default function QuizScreen({
       <button
         type="button"
         onClick={handleNext}
-        className={`${!isAnswered && "invisible"} flex flex-0 text-3xl`}
+        className={`${!isAnswered && "invisible"} flex flex-0 text-3xl hover:drop-shadow-xl hover:drop-shadow-slate-400`}
       >
         {currentQuestionIndex === currentLevel.questions.length
           ? "See score"
